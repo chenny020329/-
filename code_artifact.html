@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣勞務法務遵循智能查詢系統</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- 導覽列 -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-500 text-slate-900 p-2.5 rounded-lg shadow-inner">
+                    <i class="fa-solid fa-scale-balanced text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-wider">台灣勞務法務遵循智能查詢系統</h1>
+                    <p class="text-xs text-slate-400">20年資深顧問監製 • 依法即時比對</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-ping"></span>
+                    2026年最新法規已同步
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+        
+        <!-- 左側：常見情境快速查詢 & 輸入區 -->
+        <div class="w-full lg:w-5/12 flex flex-col gap-6">
+            
+            <!-- 快速情境卡片 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-amber-500"></i> 快速情境導引
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="selectScenario('加班費計算', '老闆要求平日留下來加班，但說只能換補休，不能拿加班費，這樣合法嗎？還有2026最新最低工資是多少？')" class="text-left p-3 rounded-xl border border-slate-100 hover:border-amber-300 hover:bg-amber-50/30 transition group">
+                        <span class="block text-xs text-slate-400 font-medium mb-1">《勞基法》</span>
+                        <span class="text-sm font-semibold text-slate-700 group-hover:text-slate-900 block truncate">加班費與最低工資</span>
+                    </button>
+                    <button onclick="selectScenario('非自願離職', '公司最近因為業務緊縮要資遣我，但考績被主管打得很難看，說我不適任，我可以爭取哪些權益？資遣費怎麼算？')" class="text-left p-3 rounded-xl border border-slate-100 hover:border-amber-300 hover:bg-amber-50/30 transition group">
+                        <span class="block text-xs text-slate-400 font-medium mb-1">《勞基法》</span>
+                        <span class="text-sm font-semibold text-slate-700 group-hover:text-slate-900 block truncate">資遣與績效考核爭議</span>
+                    </button>
+                    <button onclick="selectScenario('職場騷擾', '在公司遇到主管言語騷擾，向HR反映卻被冷處理，甚至工作被刻意刁難，我該怎麼依性平法保護自己？')" class="text-left p-3 rounded-xl border border-slate-100 hover:border-amber-300 hover:bg-amber-50/30 transition group">
+                        <span class="block text-xs text-slate-400 font-medium mb-1">《性別平等工作法》</span>
+                        <span class="text-sm font-semibold text-slate-700 group-hover:text-slate-900 block truncate">性騷擾與申訴保護</span>
+                    </button>
+                    <button onclick="selectScenario('職業災害', '我在上班途中發生車禍骨折，醫生說要休養兩個月。公司說這不算職災，叫我自己請事假病假，是真的嗎？')" class="text-left p-3 rounded-xl border border-slate-100 hover:border-amber-300 hover:bg-amber-50/30 transition group">
+                        <span class="block text-xs text-slate-400 font-medium mb-1">《災保法》</span>
+                        <span class="text-sm font-semibold text-slate-700 group-hover:text-slate-900 block truncate">通勤職災與薪資補償</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 輸入諮詢內容 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex-grow flex flex-col">
+                <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-message text-indigo-500"></i> 輸入您的爭議或問題
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">請盡量說明：事情發生的經過、您的職位、公司提出的方案等，資訊越完整，解析越精準。</p>
+                
+                <textarea id="questionInput" class="w-full flex-grow p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition text-sm resize-none min-h-[200px]" placeholder="例如：我在公司任職三年，上週突然被口頭告知因考績未達標，下週一不用來上班了。公司不給資遣費，這樣合理嗎？我該怎麼辦？"></textarea>
+                
+                <!-- 免責聲明小提醒 -->
+                <div class="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-100 flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-info text-slate-400 mt-0.5"></i>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        本系統之分析與建議係基於中華民國現行勞動法令，包含 2026 年最新施行之最低工資標準等。
+                    </p>
+                </div>
+
+                <div class="mt-4 flex gap-3">
+                    <button onclick="clearInput()" class="px-4 py-3 border border-slate-200 text-slate-500 rounded-xl hover:bg-slate-50 transition text-sm font-semibold flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i> 清除
+                    </button>
+                    <button onclick="startConsultation()" class="flex-grow bg-slate-950 hover:bg-slate-800 text-white font-semibold py-3 px-6 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i> 開始法規比對
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 右側：分析報告輸出區 -->
+        <div class="w-full lg:w-7/12 flex flex-col">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col h-full min-h-[500px]">
+                
+                <!-- 初始未查詢狀態 -->
+                <div id="emptyState" class="flex-grow flex flex-col items-center justify-center text-center py-12">
+                    <div class="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mb-6 text-amber-500">
+                        <i class="fa-solid fa-scale-unbalanced-flip text-4xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">尚未開始法規分析</h3>
+                    <p class="text-sm text-slate-500 max-w-md leading-relaxed">
+                        請於左側選擇常見情境，或直接輸入您的具體遭遇，系統將為您調閱條文並產出具法律嚴謹性的專家建議報告。
+                    </p>
+                </div>
+
+                <!-- 載入中狀態 -->
+                <div id="loadingState" class="hidden flex-grow flex flex-col items-center justify-center py-12">
+                    <div class="relative w-16 h-16">
+                        <div class="absolute inset-0 border-4 border-slate-200 rounded-full"></div>
+                        <div class="absolute inset-0 border-4 border-amber-500 rounded-full border-t-transparent animate-spin"></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mt-6 mb-1">法規資料庫比對中...</h3>
+                    <p class="text-sm text-slate-500">正在調閱最新法條與核對 2026 年最新勞動部公告實務判決</p>
+                </div>
+
+                <!-- 結果呈現區 -->
+                <div id="resultState" class="hidden flex-grow flex flex-col">
+                    
+                    <!-- 報告標題 -->
+                    <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-start">
+                        <div>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-100 mb-2">
+                                <i class="fa-solid fa-file-invoice mr-1"></i> 法遵循規與行動報告
+                            </span>
+                            <h3 class="text-xl font-bold text-slate-900" id="reportTitle">諮詢案件分析報告</h3>
+                        </div>
+                        <button onclick="window.print()" class="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-50 transition" title="列印報告">
+                            <i class="fa-solid fa-print text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- 內文 -->
+                    <div class="space-y-6 flex-grow overflow-y-auto pr-2" id="reportContent">
+                        
+                        <!-- 關鍵法規條文 -->
+                        <div class="p-5 bg-amber-50/50 rounded-xl border border-amber-100/60">
+                            <h4 class="text-sm font-black text-amber-900 tracking-wider uppercase mb-3 flex items-center gap-2">
+                                <span class="w-1.5 h-4 bg-amber-500 rounded-full inline-block"></span>
+                                關鍵法規條文
+                            </h4>
+                            <div class="space-y-4 text-sm text-slate-700 leading-relaxed font-mono whitespace-pre-line" id="lawSection">
+                                <!-- 動態插入 -->
+                            </div>
+                        </div>
+
+                        <!-- 專家解析與建議 -->
+                        <div>
+                            <h4 class="text-sm font-black text-indigo-900 tracking-wider uppercase mb-3 flex items-center gap-2">
+                                <span class="w-1.5 h-4 bg-indigo-500 rounded-full inline-block"></span>
+                                專家解析與建議
+                            </h4>
+                            <div class="text-sm text-slate-700 leading-relaxed space-y-4" id="analysisSection">
+                                <!-- 動態插入 -->
+                            </div>
+                        </div>
+
+                        <!-- 法律免責聲明 -->
+                        <div class="pt-6 border-t border-slate-100">
+                            <p class="text-xs text-slate-400 italic text-center" id="disclaimerSection">
+                                本回覆僅供法規參考，具體個案爭議建議諮詢勞動部或專業律師。
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs">
+            <p>© 2026 台灣勞務法務遵循智能查詢系統. 保留所有權利。</p>
+            <p class="mt-1 text-slate-500">本系統所提供之內容，其著作權與解釋權歸顧問小組所有。法規異動時以主管機關最新公告為準。</p>
+        </div>
+    </footer>
+
+    <!-- 模擬數據與推理邏輯 (JavaScript) -->
+    <script>
+        // 模擬的法規資料庫 (針對常見問題)
+        const lawDatabase = {
+            "加班費計算": {
+                law: `根據《勞動基準法》第 24 條：
+雇主延長勞工工作時間者，其延長工作時間之工資：
+一、延長工作時間在二小時以內者，按平日每小時工資額加給三分之一以上。
+二、再延長工作時間在二小時以內者，按平日每小時工資額加給三分之二以上。
+
+根據《勞動基準法》第 32-1 條：
+雇主依第二十四條規定延長勞工工作時間後，依勞工意願選擇補休並經雇主同意者，應依勞工工作時數計算補休時數。
+
+【2026年最低工資特別提醒】
+中華民國 2026 年 1 月 1 日起，每月最低工資調整為新臺幣 29,180 元，每小時最低工資調整為 197 元。`,
+                analysis: `<p class="font-semibold text-slate-900 mb-2">💡 顧問深度剖析：</p>
+<p class="mb-3">雇主不能在未經勞工同意的情況下，單方面規定「加班只能換補休」。法律明確規定「加班費」是原則，而「補休」是例外。補休的發動權在於「勞工自主選擇」，且必須是加班事實發生「後」才能選擇。公司若事前於勞動契約中約定一律放棄加班費、強制換補休，該約定依法無效。</p>
+
+<p class="font-semibold text-slate-900 mb-2">📌 實務行動建議：</p>
+<ul class="list-decimal pl-5 space-y-2 text-slate-600">
+    <li><strong>確實留存出勤紀錄：</strong>請透過公司的打卡系統、通訊軟體（如 LINE 對話截圖中主管交付工作之時間）或電子郵件收發時間，妥善保存實際出勤的時數證明。</li>
+    <li><strong>不可被動接受單方規定：</strong>若公司系統自動將加班轉為補休，請於適當時機以書面（Email 或通訊軟體）向 HR 或主管表達「本人此筆加班欲依法申請加班費」，留下拒絕被強迫補休的積極意思表示。</li>
+    <li><strong>注意 2026 時薪與月薪底限：</strong>若您是時薪制人員，請核對您的時薪是否確實達 197 元。計算加班費時，必須以此法定時薪或更高的約定時薪作為計算基礎。</li>
+</ul>`
+            },
+            "非自願離職": {
+                law: `根據《勞動基準法》第 11 條：
+非有左列情形之一者，雇主不得預告勞工終止勞動契約：
+五、勞工對於所擔任之工作確不能勝任時。
+
+根據《勞動基準法》第 17 條 及《勞工退休金條例》第 12 條（適用新制）：
+勞工適用本條例之退休金制度者，其資遣費由雇主按其工作年資，每滿一年發給二分之一個月之平均工資，未滿一年者，以比例計給；最高以發給六個月平均工資為限。
+
+根據《勞動基準法》第 19 條：
+勞動契約終止時，勞工請求發給服務證明書，雇主或其代理人不得拒絕。`,
+                analysis: `<p class="font-semibold text-slate-900 mb-2">💡 顧問深度剖析：</p>
+<p class="mb-3">資方常以「考績差」、「工作不能勝任」（勞基法第11條第5款）為由資遣員工，但在司法實務上，法院對此有極為嚴格的「解僱最後手段性原則」審查。公司必須證明已經過輔導、調職、培訓等所有努力後，員工仍無法勝任，才能合法解僱。若僅憑單次考績不好就直接資遣，極可能構成違法解僱。</p>
+
+<p class="font-semibold text-slate-900 mb-2">📌 實務行動建議：</p>
+<ul class="list-decimal pl-5 space-y-2 text-slate-600">
+    <li><strong>爭取「非自願離職證明書」：</strong>離職時務必向公司索取載明符合勞基法第11條第5款的非自願離職證明，此證明是您後續向勞保局申請「失業給付」（可領 6 個月，金額為退保前 6 個月平均投保薪資的 60%）的關鍵文件。</li>
+    <li><strong>核算資遣費：</strong>新制年資資遣費為「半個月平均工資 × 年資」。例如年資滿 3 年，應得 1.5 個月的平均工資作為資遣費。</li>
+    <li><strong>收集績效考評合理性證據：</strong>若您認為主管是惡意打低考績以逼退您，請留存過往與主管討論工作目標的紀錄、達標的數據，或公司並未提供任何改善計畫（PIP）即直接資遣的證據，這在向勞動局申請勞資爭議調解時會是非常有利的籌碼。</li>
+</ul>`
+            },
+            "職場騷擾": {
+                law: `根據《性別平等工作法》第 13 條：
+雇主應防治工作場所性騷擾之發生。其僱用受僱者三十人以上者，應訂定性騷擾防治措施、申訴及懲戒規範，並在工作場所公開揭示。
+雇主於知悉前條性騷擾之情形時，應採取立即有效之糾正及補救措施。
+
+根據《性別平等工作法》第 36 條：
+雇主不得因受僱者提出本法之申訴或協助他人申訴，而予以解僱、調職或其他不利處分。`,
+                analysis: `<p class="font-semibold text-slate-900 mb-2">💡 顧問深度剖析：</p>
+<p class="mb-3">《性工法》賦予雇主極高的「防治責任」。一旦雇主知悉性騷擾事件（不論是透過口頭、書面申訴或傳聞），就必須立即啟動調查並採取補救措施。若HR或管理階層採取冷處理、敷衍，或對申訴人進行工作刁難、調職、排擠等不利益對待，雇主即違反性工法，將面臨主管機關的高額裁罰（新台幣2萬至100萬元），且須承擔民事損害賠償責任。</p>
+
+<p class="font-semibold text-slate-900 mb-2">📌 實務行動建議：</p>
+<ul class="list-decimal pl-5 space-y-2 text-slate-600">
+    <li><strong>務必採用「書面申訴」：</strong>向公司反映時，請避免僅用口頭告知。請撰寫正式的「工作場所性騷擾申訴書」，詳列時間、地點、具體言行，並透過 Email 寄送給 HR 主管與公司最高負責人，留下公司何時知悉的鐵證。</li>
+    <li><strong>詳實紀錄並蒐證：</strong>對方的騷擾言行（如對話截圖、語音錄音、現場目擊同事）、您向公司反映的歷程、主管冷處理或刁難的對話，均需分門別類備份。</li>
+    <li><strong>向地方勞工局直接申訴：</strong>若公司在您書面申訴後仍無作為，或對您採取不利處分，請直接攜帶證據前往您工作所在地的縣市政府勞工局（勞動局）提起「性別平等工作法申訴」，由公權力介入調查。</li>
+</ul>`
+            },
+            "職業災害": {
+                law: `根據《勞工職業災害保險及保護法》第 16 條及相關審查準則：
+被保險人於適當時間，自日常居、住處所往返就業場所，或因生計必要處所往返就業場所之應經途中發生事故而致傷害，視為職業傷害。
+
+根據《勞動基準法》第 59 條：
+勞工因遭遇職業災害而致死亡、失能、傷害或疾病時，雇主應依左列規定予以補償：
+二、勞工在醫療中不能工作時，雇主應按其原領工資數額予以補償。但醫療期間屆滿二年仍未能痊癒，經指定之醫院診斷，審定為失能，雇主得一次給付四十個月之平均工資後，免除此項工資補償責任。`,
+                analysis: `<p class="font-semibold text-slate-900 mb-2">💡 顧問深度剖析：</p>
+<p class="mb-3">通勤職災在法律上是受到高度保障的。只要符合「適當時間、合理路線」且「無違反重大交通法規」（如無照駕駛、闖紅燈、酒駕等），在上下班途中發生車禍，即視為職業傷害。在職災醫療休養期間（不能工作期間），雇主必須給予「公傷病假」，且必須「照給原領工資」，不能要求勞工改請特休、事假或普通傷病假。</p>
+
+<p class="font-semibold text-slate-900 mb-2">📌 實務行動建議：</p>
+<ul class="list-decimal pl-5 space-y-2 text-slate-600">
+    <li><strong>備妥「通勤職災」關鍵憑證：</strong>向警方申請「道路交通事故當事人登記聯單」、醫院診斷證明書（載明宜休養期間與無法工作之文字），並繪製上下班路線圖，證明該路徑為日常通勤之合理路線。</li>
+    <li><strong>向勞保局申請職災傷病給付：</strong>透過公司（或自行）向勞保局申請職災傷病給付，勞保局會補償不能工作期間投保薪資的 70%。而雇主依法應補償「原領工資與勞保給付之間的差額」。</li>
+    <li><strong>堅持請「公傷病假」：</strong>請以書面檢具上述證明文件向公司正式請「公傷病假」，若公司拒絕並強扣薪資或扣發全勤獎金，即違反勞基法第59條，可向勞工局申訴。</li>
+</ul>`
+            }
+        };
+
+        // 模擬通用匹配邏輯（如果使用者自己輸入）
+        function generateAIResponse(userText) {
+            // 解析關鍵字
+            const text = userText.toLowerCase();
+            
+            // 互動式需求釐清提示：如果輸入太短或過於模糊
+            if (text.trim().length < 8) {
+                return {
+                    title: "需要進一步釐清您的情境",
+                    law: "【系統提示：資訊不足】",
+                    analysis: `
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <p class="font-bold text-amber-900 mb-2"><i class="fa-solid fa-circle-question"></i> 親愛的使用者，您的提問稍微簡短了一些。為了能精準幫您比對法規，請問是否能為我補充以下資訊？</p>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700 text-sm">
+                            <li>您目前遭遇的具體事件是什麼？（例如：被離職、加班沒錢、受傷、請假被扣薪）</li>
+                            <li>您的聘僱類型是時薪制還是月薪制？</li>
+                            <li>這件事情發生在什麼時候？公司給您的說法是什麼？</li>
+                        </ul>
+                        <p class="mt-3 text-xs text-amber-800 font-medium">👉 建議您可以直接點擊左側的「快速情境卡片」參考示範，或重新輸入較完整的遭遇過程。</p>
+                    </div>`
+                };
+            }
+
+            // 進行關鍵字匹配
+            if (text.includes("加班") || text.includes("補休") || text.includes("最低工資") || text.includes("薪資") || text.includes("薪水") || text.includes("基本工資")) {
+                return {
+                    title: "關於 加班費、補休與工資給付 爭議分析",
+                    ...lawDatabase["加班費計算"]
+                };
+            } else if (text.includes("資遣") || text.includes("不適任") || text.includes("裁員") || text.includes("離職") || text.includes("考績") || text.includes("績效") || text.includes("工作不能勝任")) {
+                return {
+                    title: "關於 資遣、績效考評與非自願離職 爭議分析",
+                    ...lawDatabase["非自願離職"]
+                };
+            } else if (text.includes("騷擾") || text.includes("性平") || text.includes("申訴") || text.includes("刁難") || text.includes("性騷") || text.includes("言語")) {
+                return {
+                    title: "關於 職場性騷擾防治與申訴保護 爭議分析",
+                    ...lawDatabase["職場騷擾"]
+                };
+            } else if (text.includes("職災") || text.includes("車禍") || text.includes("受傷") || text.includes("骨折") || text.includes("公傷") || text.includes("上班途中")) {
+                return {
+                    title: "關於 通勤職業災害與公傷病假薪資補償 爭議分析",
+                    ...lawDatabase["職業災害"]
+                };
+            } else {
+                // 萬用兜底法律範例 (給予一般性保障提醒)
+                return {
+                    title: "勞工權益與雇主遵法義務分析報告",
+                    law: `根據《勞動基準法》第 1 條：
+為規定勞動條件最低標準，保障勞工權益，加強勞雇關係，促進社會與經濟發展，特制定本法；本法未規定者，適用其他法律之規定。
+雇主與勞工所訂勞動條件，不得低於本法所定之最低標準。
+
+根據《勞動基準法》第 74 條：
+勞工發現雇主違反本法及其他勞動法令規定時，得向雇主、主管機關或檢查機構申訴。
+雇主不得因勞工為前項申訴，而予以解僱、降調、減薪、損害其依法令、契約或習慣上所應享有之權益，或其他不利之處分。`,
+                    analysis: `<p class="font-semibold text-slate-900 mb-2">💡 顧問深度剖析：</p>
+<p class="mb-3">您所詢問的問題可能涉及勞動契約的實質履行義務。在台灣，任何勞資雙方所簽訂的契約或內部管理辦法（如員工手冊），其保障標準只要「低於勞基法」，該部分約定在法律上即屬「無效」，一律改以勞基法等相關法令之最低標準為主。且勞工依法享有申訴權，雇主若因勞工申訴而給予不利益處分（如減薪或刁難），申訴處分本身無效且雇主違法。</p>
+
+<p class="font-semibold text-slate-900 mb-2">📌 實務行動建議：</p>
+<ul class="list-decimal pl-5 space-y-2 text-slate-600">
+    <li><strong>主動釐清事實證據：</strong>任何口頭上的協議、承諾、主管的交辦指令或刁難，皆應設法轉換成「書面」、「文字對話」或「合法之電話錄音」予以留存。</li>
+    <li><strong>確認勞工身份：</strong>檢視您的勞保投保明細與薪資單，確認公司是否有高薪低報、遲延給付工資等其他連帶違法事實，這在後續調解中可作為通盤談判的籌碼。</li>
+    <li><strong>善用各地方政府勞基科：</strong>您可以直接致電工作所在地（例如台北市勞動局、新北市勞工局等）的諮詢專線，向義務律師或勞檢員說明細節，他們能提供最即時的公權力指引。</li>
+</ul>`
+                };
+            }
+        }
+
+        // 選擇常見情境
+        function selectScenario(scenarioName, questionText) {
+            document.getElementById('questionInput').value = questionText;
+            
+            // 執行查詢
+            showLoadingAndProcess(questionText);
+        }
+
+        // 清除輸入
+        function clearInput() {
+            document.getElementById('questionInput').value = '';
+            document.getElementById('emptyState').classList.remove('hidden');
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('resultState').classList.add('hidden');
+        }
+
+        // 開始諮詢
+        function startConsultation() {
+            const text = document.getElementById('questionInput').value;
+            if (!text.trim()) {
+                alert("請先輸入您的爭議情境或選擇快速導引！");
+                return;
+            }
+            showLoadingAndProcess(text);
+        }
+
+        // 載入動畫與處理邏輯
+        function showLoadingAndProcess(inputText) {
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultState').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+
+            // 模擬網絡/資料庫比對延遲
+            setTimeout(() => {
+                const response = generateAIResponse(inputText);
+                
+                // 填入資料
+                document.getElementById('reportTitle').innerText = response.title;
+                document.getElementById('lawSection').innerText = response.law;
+                document.getElementById('analysisSection').innerHTML = response.analysis;
+
+                // 切換顯示
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('resultState').classList.remove('hidden');
+                
+                // 滾動到結果頂端
+                document.getElementById('reportContent').scrollTop = 0;
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>
